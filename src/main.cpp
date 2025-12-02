@@ -175,7 +175,7 @@ void pixelFunc(teaImage image, teaVector3Color (*colorfunc)(int, int)) {
 int main() {
   teaImage screen = teaImage(100, 100);
   std::ofstream data_file("data.txt");
-  teaVector3f angle = {(float)((image * 10.0) * (M_PI / 180)), 0.0, TEA_PI2};
+  teaVector3f angle = {(float)((0 * 10.0) * (M_PI / 180)), 0.0, TEA_PI2};
 
   for (int x = 0; x < 100; x++) {
     for (int y = 0; y < 100; y++) {
@@ -200,6 +200,7 @@ int main() {
   for (int x = 0; x < 100; x++) {
     for (int y = 0; y < 100; y++) {
       RayData ray = castRay({(float)x, (float)y, 0}, euler, world);
+      if (ray.hit) printf("%d, %d ray hit: (%d,%d,%d)\n", x, y, ray.position.x, ray.position.y, ray.position.z);
       if (ray.hit) {
         teaVector3Color color = world[ray.position.x][ray.position.y][ray.position.z].color;
         screen.data[4 * screen.width * y + 4 * x + 0] = color.r; // R
@@ -214,8 +215,8 @@ int main() {
       }
     }
   }
-
-  screen.save("images/test1");
+  printf("saved\n");
+  screen.save("test1.png");
 
   return 0;
 }
